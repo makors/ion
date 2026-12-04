@@ -166,6 +166,10 @@ ENABLE_HYBRID_EIGHTH = None  # Enable hybrid eighth period code
 
 ENABLE_ENRICHMENT_APP = True
 
+# ✨ Replace every seasonal theme with Slopstrap (https://slopstrap.mikelacher.com/).
+# Makes Ion look hastily vibecoded. Strictly for fun.
+SLOPSTRAP_ENABLED = True
+
 ENABLE_SENIOR_DESTINATIONS = False  # Disabled per school policy, October 2023
 
 ENABLE_ION_WRAPPED = False # Should be enabled close to EOY and through summer

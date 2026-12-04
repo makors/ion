@@ -1,0 +1,498 @@
+/* ==========================================================================
+   ✨🚀 IonAI × Slopstrap — Enterprise-Grade Vibecoded Intranet™ 🚀✨
+   --------------------------------------------------------------------------
+   Maps Ion's existing markup onto Slopstrap's design language so that the
+   whole intranet looks like it was one-shotted at 3AM. 💜
+   Loaded after slopstrap.css by the "slop" theme in intranet/utils/helpers.py.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+:root {
+    --ion-slop-glass: rgba(15, 23, 42, 0.55);
+    --ion-slop-glass-strong: rgba(15, 23, 42, 0.78);
+    --ion-slop-border: rgba(148, 163, 184, 0.14);
+    --ion-slop-glow: 0 0 0 1px rgba(168, 85, 247, 0.25), 0 10px 40px -10px rgba(139, 92, 246, 0.45);
+    --ion-slop-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+    --ion-slop-text: #e2e8f0;
+    --ion-slop-muted: #94a3b8;
+}
+
+/* 🌌 Page shell ----------------------------------------------------------- */
+html,
+body,
+body.slop-body {
+    background-color: #030712 !important;
+    color: var(--ion-slop-text) !important;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+body .main,
+body .primary-content {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+.slop-orb-layer {
+    position: fixed !important;
+    pointer-events: none;
+    z-index: 0;
+}
+
+a {
+    color: #a5b4fc;
+}
+
+a:hover {
+    color: #67e8f9;
+}
+
+::selection {
+    background: rgba(168, 85, 247, 0.45);
+}
+
+/* 🧭 Header --------------------------------------------------------------- */
+.header {
+    background: rgba(3, 7, 18, 0.65) !important;
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.35) !important;
+    box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.6);
+}
+
+.nav-g {
+    background: transparent !important;
+}
+
+.header .intranet-title h1 {
+    background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.header .intranet-title h1 .slop-serif-emphasis {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(90deg, #ec4899, #a855f7, #6366f1);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.header .intranet-title .logo {
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.9)) hue-rotate(40deg);
+}
+
+.header .ion-slop-header-badge {
+    margin-left: 10px;
+    vertical-align: middle;
+    font-size: 10px;
+}
+
+.header form.search input[type="text"] {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(168, 85, 247, 0.55) !important;
+    border-radius: 999px 0 0 999px !important;
+    color: #f8fafc !important;
+    box-shadow: 0 0 20px -4px rgba(168, 85, 247, 0.6);
+    padding-left: 14px !important;
+}
+
+.header form.search .search-button {
+    background: var(--ion-slop-gradient) !important;
+    border: none !important;
+    border-radius: 0 999px 999px 0 !important;
+    color: #fff !important;
+}
+
+.header .right .slop-status {
+    margin-right: 14px;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.header .right > ul > li > a,
+.header .right a.status-link,
+.header .user-name {
+    color: #e2e8f0 !important;
+}
+
+.header .dropdown-menu {
+    background: var(--ion-slop-glass-strong) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--ion-slop-glow) !important;
+}
+
+/* 🧱 Left nav ------------------------------------------------------------- */
+ul.nav {
+    background: var(--ion-slop-glass) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--ion-slop-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--ion-slop-glow);
+    overflow: hidden;
+}
+
+ul.nav li {
+    border-color: rgba(148, 163, 184, 0.08) !important;
+    background: transparent !important;
+}
+
+ul.nav li a {
+    color: #cbd5e1 !important;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+ul.nav li a:hover {
+    background: rgba(168, 85, 247, 0.15) !important;
+    color: #fff !important;
+}
+
+ul.nav li.selected,
+ul.nav li.selected a {
+    background: var(--ion-slop-gradient) !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.15);
+}
+
+/* 🧊 Widgets & cards ------------------------------------------------------ */
+.widget,
+.announcement,
+.announcements .announcement,
+.eighth-signup .middle,
+.eighth-signup .day-picker,
+.eighth-signup #activity-picker,
+.primary-content > .profile,
+.user-info-eighth,
+.events .event,
+.poll,
+.search-results,
+.preferences > form,
+table.fancy-table {
+    background: var(--ion-slop-glass) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--ion-slop-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--ion-slop-glow);
+    color: var(--ion-slop-text);
+    overflow: hidden;
+}
+
+/* Fat multicolored left borders, cycling, as is tradition 🌈 */
+.widgets > .widget:nth-of-type(6n + 1) { border-left: 4px solid #a855f7 !important; }
+.widgets > .widget:nth-of-type(6n + 2) { border-left: 4px solid #06b6d4 !important; }
+.widgets > .widget:nth-of-type(6n + 3) { border-left: 4px solid #10b981 !important; }
+.widgets > .widget:nth-of-type(6n + 4) { border-left: 4px solid #f59e0b !important; }
+.widgets > .widget:nth-of-type(6n + 5) { border-left: 4px solid #ec4899 !important; }
+.widgets > .widget:nth-of-type(6n + 6) { border-left: 4px solid #6366f1 !important; }
+
+.widget-title {
+    background: transparent !important;
+    border-bottom: 1px solid var(--ion-slop-border) !important;
+}
+
+.widget-title h2,
+.widget-title {
+    color: #f8fafc !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+}
+
+.widget-content,
+.widget .info {
+    background: transparent !important;
+    color: var(--ion-slop-text) !important;
+}
+
+.widget .slop-badge {
+    margin-left: 6px;
+    font-size: 9px;
+    vertical-align: middle;
+}
+
+.eighth-widget .eighth-block .block-letter,
+.eighth-signup .block-letter {
+    background: var(--ion-slop-gradient) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+}
+
+/* Ion's header and widget titles set tall line-heights; keep badges and pills compact. */
+.slop-badge,
+.slop-pill,
+.slop-status {
+    display: inline-flex !important;
+    align-items: center;
+    height: auto !important;
+    line-height: 1.4 !important;
+    white-space: nowrap;
+}
+
+.header .slop-badge,
+.widget-title .slop-badge {
+    padding: 2px 8px !important;
+}
+
+/* 🔘 Buttons -------------------------------------------------------------- */
+a.button,
+.button,
+button:not(.slop-btn):not(.search-button):not(.c-hamburger):not(.slop-switch),
+input[type="submit"],
+input[type="button"] {
+    background: var(--ion-slop-gradient) !important;
+    background-size: 200% 200% !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 20px -4px rgba(168, 85, 247, 0.7) !important;
+    text-shadow: none !important;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+a.button:hover,
+.button:hover,
+button:not(.slop-btn):not(.search-button):not(.c-hamburger):hover,
+input[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px -2px rgba(168, 85, 247, 0.95) !important;
+}
+
+/* ⌨️ Inputs --------------------------------------------------------------- */
+input[type="text"],
+input[type="password"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+textarea,
+select {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border-radius: 12px !important;
+    color: #f8fafc !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3) !important;
+}
+
+/* ✨ Injected dashboard hero --------------------------------------------- */
+.ion-slop-hero {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 18px;
+    padding: 28px 28px 22px;
+}
+
+.ion-slop-hero .slop-h2 {
+    margin: 14px 0 6px;
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    line-height: 1.1;
+}
+
+.ion-slop-hero .slop-lead {
+    margin: 0 0 18px;
+    font-size: 1rem;
+    max-width: 52ch;
+}
+
+.ion-slop-hero .ion-slop-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ion-slop-hero .slop-stat-card {
+    padding: 14px 16px;
+}
+
+.ion-slop-hero .slop-stat-value {
+    font-size: 1.6rem;
+}
+
+.ion-slop-hero .slop-ai-bar {
+    margin-top: 18px;
+}
+
+.ion-slop-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 24px;
+    padding: 20px;
+}
+
+.ion-slop-footer .ion-slop-trusted {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+    .ion-slop-hero .ion-slop-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 📝 Announcements -------------------------------------------------------- */
+.announcements-header h2 {
+    background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    font-weight: 800 !important;
+}
+
+.announcement h3,
+.announcement .announcement-title {
+    color: #f8fafc !important;
+}
+
+.announcement-meta {
+    color: var(--ion-slop-muted) !important;
+}
+
+/* 8️⃣ Eighth period signup ----------------------------------------------- */
+.eighth-signup .day-picker li.day,
+.eighth-signup .days-container li {
+    background: transparent !important;
+    border-color: var(--ion-slop-border) !important;
+}
+
+.eighth-signup .day-picker li.day .day-title {
+    color: #e2e8f0 !important;
+    font-weight: 600;
+}
+
+.eighth-signup li.current-day .day-title,
+.eighth-signup .block.active-block {
+    background: rgba(168, 85, 247, 0.18) !important;
+}
+
+.eighth-signup .block-title,
+.eighth-signup .active-block-title {
+    background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+#activity-picker ul li,
+.eighth-signup ul.all-activities li,
+.eighth-signup ul li[data-activity-id] {
+    background: transparent !important;
+    border-color: rgba(148, 163, 184, 0.08) !important;
+    color: var(--ion-slop-text) !important;
+}
+
+#activity-picker ul li:nth-child(odd),
+.eighth-signup ul.all-activities li:nth-child(odd) {
+    background: rgba(148, 163, 184, 0.04) !important;
+}
+
+#activity-picker ul li:hover,
+.eighth-signup ul.all-activities li:hover {
+    background: rgba(168, 85, 247, 0.16) !important;
+}
+
+.eighth-signup h5.sticky-header,
+.eighth-signup h5 {
+    background: rgba(3, 7, 18, 0.85) !important;
+    color: #c4b5fd !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.eighth-signup .badge.purple,
+.eighth-signup .badge.restricted {
+    background: linear-gradient(135deg, #ec4899, #a855f7) !important;
+}
+
+.eighth-signup .badge.green {
+    background: linear-gradient(135deg, #10b981, #06b6d4) !important;
+}
+
+/* 🔐 Login ---------------------------------------------------------------- */
+.login .center-wrapper,
+body.login-page .center-wrapper {
+    background: transparent !important;
+}
+
+.center-wrapper .center {
+    box-sizing: border-box;
+    width: 270px;
+    left: -35px;
+    padding: 20px 35px 14px;
+    background: var(--ion-slop-glass) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--ion-slop-glow), 0 0 80px -20px rgba(6, 182, 212, 0.45) !important;
+}
+
+.center-wrapper .title h1 {
+    background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}
+
+.center-wrapper .logo {
+    filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.9)) hue-rotate(40deg) brightness(1.6);
+}
+
+.ion-slop-login-extras {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.footer {
+    background: transparent !important;
+    color: var(--ion-slop-muted) !important;
+}
+
+/* 📋 Generic tables ------------------------------------------------------- */
+table,
+table th,
+table td {
+    border-color: var(--ion-slop-border) !important;
+}
+
+table th {
+    background: rgba(168, 85, 247, 0.12) !important;
+    color: #e9d5ff !important;
+}
+
+table tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.04) !important;
+}
+
+/* Respect people who asked the OS for fewer animations. */
+@media (prefers-reduced-motion: reduce) {
+    .slop-orb,
+    .slop-marquee-track,
+    .slop-text-gradient-animated {
+        animation: none !important;
+    }
+}

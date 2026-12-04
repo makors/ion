@@ -228,11 +228,18 @@ GLOBAL_THEMES = {
     },
     "april_fools": {"js": ["themes/april_fools/april_fools.js"], "css": "themes/april_fools/april_fools.css"},
     "new_years": {"js": ["js/vendor/fireworks.min.js", "themes/new_years/new_years.js"], "css": "themes/new_years/new_years.css"},
+    "slop": {
+        "js": ["themes/slop/slopstrap.js", "themes/slop/slop.js"],
+        "css": ["themes/slop/slopstrap.css", "themes/slop/slop.css"],
+    },
 }
 
 
 def get_theme_names() -> list[str]:
     """Get the names of all currently active special event themes."""
+    if getattr(settings, "SLOPSTRAP_ENABLED", False):
+        return ["slop"]
+
     today = timezone.localdate()
     active_themes = []
 
@@ -271,11 +278,15 @@ def get_theme() -> dict[str, dict[str, str]]:
             if "js" in theme:
                 result.setdefault("js", []).extend(theme["js"])
             if "css" in theme:
-                result.setdefault("css", []).append(theme["css"])
+                css = theme["css"]
+                result.setdefault("css", []).extend(css if isinstance(css, list) else [css])
     return result
 
 
 def dark_mode_enabled(request):
+    if getattr(settings, "SLOPSTRAP_ENABLED", False):
+        return True  # Slopstrap is dark-mode only. Light mode is not on the roadmap.
+
     if request.GET.get("dark", None):
         return request.GET["dark"] in ["1", "True"]
 
